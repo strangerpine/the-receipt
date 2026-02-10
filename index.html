@@ -1,0 +1,781 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.3">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;The Receipt — Interactive Art Installation&lt;/title&gt;</p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">  @import url('https://fonts.googleapis.com/css2?family=Special+Elite&amp;family=Courier+Prime:wght@400;700&amp;family=Caveat:wght@400;700&amp;display=swap');</p>
+<p class="p2"><br></p>
+<p class="p1">  * { margin: 0; padding: 0; box-sizing: border-box; }</p>
+<p class="p2"><br></p>
+<p class="p1">  :root {</p>
+<p class="p1">    --paper: #f5f0e8;</p>
+<p class="p1">    --paper-dark: #e8e0d0;</p>
+<p class="p1">    --ink: #1a1a1a;</p>
+<p class="p1">    --ink-light: #555;</p>
+<p class="p1">    --red: #8b1a1a;</p>
+<p class="p1">    --red-glow: #c0392b;</p>
+<p class="p1">    --burn: #2a1a0a;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  body {</p>
+<p class="p1">    background: #0a0a0a;</p>
+<p class="p1">    overflow-x: hidden;</p>
+<p class="p1">    cursor: default;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ INTRO OVERLAY ============ */</p>
+<p class="p1">  .intro-overlay {</p>
+<p class="p1">    position: fixed;</p>
+<p class="p1">    inset: 0;</p>
+<p class="p1">    background: #0a0a0a;</p>
+<p class="p1">    z-index: 1000;</p>
+<p class="p1">    display: flex;</p>
+<p class="p1">    align-items: center;</p>
+<p class="p1">    justify-content: center;</p>
+<p class="p1">    flex-direction: column;</p>
+<p class="p1">    transition: opacity 1.5s ease, visibility 1.5s ease;</p>
+<p class="p1">  }</p>
+<p class="p1">  .intro-overlay.hidden {</p>
+<p class="p1">    opacity: 0;</p>
+<p class="p1">    visibility: hidden;</p>
+<p class="p1">    pointer-events: none;</p>
+<p class="p1">  }</p>
+<p class="p1">  .intro-text {</p>
+<p class="p1">    font-family: 'Caveat', cursive;</p>
+<p class="p1">    color: var(--red);</p>
+<p class="p1">    font-size: 1.4rem;</p>
+<p class="p1">    letter-spacing: 0.05em;</p>
+<p class="p1">    opacity: 0;</p>
+<p class="p1">    animation: fadeInSlow 3s ease 0.5s forwards;</p>
+<p class="p1">    text-align: center;</p>
+<p class="p1">    padding: 0 2rem;</p>
+<p class="p1">    line-height: 1.8;</p>
+<p class="p1">  }</p>
+<p class="p1">  .intro-cta {</p>
+<p class="p1">    font-family: 'Courier Prime', monospace;</p>
+<p class="p1">    color: #555;</p>
+<p class="p1">    font-size: 0.75rem;</p>
+<p class="p1">    letter-spacing: 0.3em;</p>
+<p class="p1">    text-transform: uppercase;</p>
+<p class="p1">    margin-top: 3rem;</p>
+<p class="p1">    opacity: 0;</p>
+<p class="p1">    animation: fadeInSlow 2s ease 4s forwards;</p>
+<p class="p1">    cursor: pointer;</p>
+<p class="p1">    padding: 0.8rem 2rem;</p>
+<p class="p1">    border: 1px solid #333;</p>
+<p class="p1">    transition: all 0.4s ease;</p>
+<p class="p1">  }</p>
+<p class="p1">  .intro-cta:hover {</p>
+<p class="p1">    border-color: var(--red);</p>
+<p class="p1">    color: var(--red);</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  @keyframes fadeInSlow { to { opacity: 1; } }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ RUNNING TOTAL BAR ============ */</p>
+<p class="p1">  .running-total-bar {</p>
+<p class="p1">    position: fixed;</p>
+<p class="p1">    top: 0;</p>
+<p class="p1">    left: 0;</p>
+<p class="p1">    right: 0;</p>
+<p class="p1">    height: 48px;</p>
+<p class="p1">    background: rgba(10,10,10,0.92);</p>
+<p class="p1">    backdrop-filter: blur(8px);</p>
+<p class="p1">    display: flex;</p>
+<p class="p1">    align-items: center;</p>
+<p class="p1">    justify-content: space-between;</p>
+<p class="p1">    padding: 0 1.5rem;</p>
+<p class="p1">    font-family: 'Courier Prime', monospace;</p>
+<p class="p1">    z-index: 900;</p>
+<p class="p1">    border-bottom: 1px solid rgba(255,255,255,0.06);</p>
+<p class="p1">    opacity: 0;</p>
+<p class="p1">    transform: translateY(-100%);</p>
+<p class="p1">    transition: opacity 0.6s ease, transform 0.6s ease;</p>
+<p class="p1">  }</p>
+<p class="p1">  .running-total-bar.visible {</p>
+<p class="p1">    opacity: 1;</p>
+<p class="p1">    transform: translateY(0);</p>
+<p class="p1">  }</p>
+<p class="p1">  .running-total-bar .label {</p>
+<p class="p1">    font-size: 0.65rem;</p>
+<p class="p1">    letter-spacing: 0.2em;</p>
+<p class="p1">    text-transform: uppercase;</p>
+<p class="p1">    color: #666;</p>
+<p class="p1">  }</p>
+<p class="p1">  .running-total-bar .total {</p>
+<p class="p1">    font-size: 1rem;</p>
+<p class="p1">    font-weight: 700;</p>
+<p class="p1">    color: var(--paper);</p>
+<p class="p1">    font-variant-numeric: tabular-nums;</p>
+<p class="p1">    transition: color 0.4s ease;</p>
+<p class="p1">  }</p>
+<p class="p1">  .running-total-bar .total.shifted {</p>
+<p class="p1">    color: var(--red-glow);</p>
+<p class="p1">  }</p>
+<p class="p1">  .running-total-bar .total-label-shift {</p>
+<p class="p1">    font-size: 0.55rem;</p>
+<p class="p1">    color: var(--red);</p>
+<p class="p1">    letter-spacing: 0.15em;</p>
+<p class="p1">    opacity: 0;</p>
+<p class="p1">    transition: opacity 0.8s ease;</p>
+<p class="p1">    position: absolute;</p>
+<p class="p1">    right: 1.5rem;</p>
+<p class="p1">    top: 33px;</p>
+<p class="p1">  }</p>
+<p class="p1">  .running-total-bar .total-label-shift.visible {</p>
+<p class="p1">    opacity: 1;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ RECEIPT ============ */</p>
+<p class="p1">  .receipt-wrapper {</p>
+<p class="p1">    display: flex;</p>
+<p class="p1">    justify-content: center;</p>
+<p class="p1">    padding: 5rem 1rem 8rem;</p>
+<p class="p1">    min-height: 100vh;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  .receipt {</p>
+<p class="p1">    width: 440px;</p>
+<p class="p1">    max-width: 95vw;</p>
+<p class="p1">    background: var(--paper);</p>
+<p class="p1">    padding: 2.5rem 2rem 3rem;</p>
+<p class="p1">    position: relative;</p>
+<p class="p1">    box-shadow:</p>
+<p class="p1">      0 0 60px rgba(0,0,0,0.5),</p>
+<p class="p1">      0 0 120px rgba(0,0,0,0.3),</p>
+<p class="p1">      inset 0 0 80px rgba(0,0,0,0.03);</p>
+<p class="p1">    font-family: 'Courier Prime', monospace;</p>
+<p class="p1">    color: var(--ink);</p>
+<p class="p1">    font-size: 0.82rem;</p>
+<p class="p1">    line-height: 1.7;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* Torn top */</p>
+<p class="p1">  .receipt::before {</p>
+<p class="p1">    content: '';</p>
+<p class="p1">    position: absolute;</p>
+<p class="p1">    top: -12px; left: 0; right: 0; height: 14px;</p>
+<p class="p1">    background: var(--paper);</p>
+<p class="p1">    mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 440 14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 14 Q5 0 10 10 Q15 2 20 12 Q25 1 30 11 Q35 3 40 13 Q45 0 50 10 Q55 4 60 12 Q65 1 70 11 Q75 2 80 13 Q85 0 90 10 Q95 3 100 12 Q105 1 110 11 Q115 4 120 13 Q125 0 130 10 Q135 2 140 12 Q145 1 150 11 Q155 3 160 13 Q165 0 170 10 Q175 4 180 12 Q185 1 190 11 Q195 2 200 13 Q205 0 210 10 Q215 3 220 12 Q225 1 230 11 Q235 4 240 13 Q245 0 250 10 Q255 2 260 12 Q265 1 270 11 Q275 3 280 13 Q285 0 290 10 Q295 4 300 12 Q305 1 310 11 Q315 2 320 13 Q325 0 330 10 Q335 3 340 12 Q345 1 350 11 Q355 4 360 13 Q365 0 370 10 Q375 2 380 12 Q385 1 390 11 Q395 3 400 13 Q405 0 410 10 Q415 2 420 14 Q425 1 430 11 Q435 3 440 14 L440 14 L0 14Z' fill='white'/%3E%3C/svg%3E");</p>
+<p class="p1">    -webkit-mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 440 14' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 14 Q5 0 10 10 Q15 2 20 12 Q25 1 30 11 Q35 3 40 13 Q45 0 50 10 Q55 4 60 12 Q65 1 70 11 Q75 2 80 13 Q85 0 90 10 Q95 3 100 12 Q105 1 110 11 Q115 4 120 13 Q125 0 130 10 Q135 2 140 12 Q145 1 150 11 Q155 3 160 13 Q165 0 170 10 Q175 4 180 12 Q185 1 190 11 Q195 2 200 13 Q205 0 210 10 Q215 3 220 12 Q225 1 230 11 Q235 4 240 13 Q245 0 250 10 Q255 2 260 12 Q265 1 270 11 Q275 3 280 13 Q285 0 290 10 Q295 4 300 12 Q305 1 310 11 Q315 2 320 13 Q325 0 330 10 Q335 3 340 12 Q345 1 350 11 Q355 4 360 13 Q365 0 370 10 Q375 2 380 12 Q385 1 390 11 Q395 3 400 13 Q405 0 410 10 Q415 2 420 14 Q425 1 430 11 Q435 3 440 14 L440 14 L0 14Z' fill='white'/%3E%3C/svg%3E");</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* Paper texture */</p>
+<p class="p1">  .receipt::after {</p>
+<p class="p1">    content: '';</p>
+<p class="p1">    position: absolute; inset: 0;</p>
+<p class="p1">    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.008) 2px, rgba(0,0,0,0.008) 3px);</p>
+<p class="p1">    pointer-events: none;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  .stain {</p>
+<p class="p1">    position: absolute; border-radius: 50%;</p>
+<p class="p1">    background: radial-gradient(ellipse, rgba(180,160,120,0.12) 0%, transparent 70%);</p>
+<p class="p1">    pointer-events: none;</p>
+<p class="p1">  }</p>
+<p class="p1">  .stain-1 { width: 120px; height: 100px; top: 15%; right: 5%; }</p>
+<p class="p1">  .stain-2 { width: 80px; height: 90px; bottom: 30%; left: 8%; transform: rotate(20deg); }</p>
+<p class="p2"><br></p>
+<p class="p1">  .watermark {</p>
+<p class="p1">    position: absolute; top: 50%; left: 50%;</p>
+<p class="p1">    transform: translate(-50%, -50%) rotate(-35deg);</p>
+<p class="p1">    font-size: 3.5rem; font-weight: 700; letter-spacing: 0.3em;</p>
+<p class="p1">    color: rgba(139,26,26,0.04);</p>
+<p class="p1">    white-space: nowrap; pointer-events: none; z-index: 1;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ HEADER ============ */</p>
+<p class="p1">  .header {</p>
+<p class="p1">    text-align: center;</p>
+<p class="p1">    padding-bottom: 1.2rem;</p>
+<p class="p1">    border-bottom: 1px dashed var(--ink-light);</p>
+<p class="p1">    margin-bottom: 1.2rem;</p>
+<p class="p1">  }</p>
+<p class="p1">  .header .store-name { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.15em; }</p>
+<p class="p1">  .header .sub { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.08em; margin-top: 0.25rem; }</p>
+<p class="p2"><br></p>
+<p class="p1">  .section-label {</p>
+<p class="p1">    text-align: center; font-size: 0.65rem;</p>
+<p class="p1">    letter-spacing: 0.25em; text-transform: uppercase;</p>
+<p class="p1">    color: var(--ink-light); margin: 1.5rem 0 0.8rem;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  .divider {</p>
+<p class="p1">    text-align: center; color: var(--ink-light);</p>
+<p class="p1">    letter-spacing: 0.2em; margin: 1rem 0; font-size: 0.75rem;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ LINE ITEMS ============ */</p>
+<p class="p1">  .line-item {</p>
+<p class="p1">    display: flex; justify-content: space-between; align-items: baseline;</p>
+<p class="p1">    padding: 0.2rem 0;</p>
+<p class="p1">    opacity: 0; transform: translateY(4px);</p>
+<p class="p1">    transition: opacity 0.5s ease, transform 0.5s ease;</p>
+<p class="p1">    cursor: pointer;</p>
+<p class="p1">    position: relative;</p>
+<p class="p1">    border-radius: 2px;</p>
+<p class="p1">  }</p>
+<p class="p1">  .line-item:hover { background: rgba(0,0,0,0.025); }</p>
+<p class="p1">  .line-item.visible { opacity: 1; transform: translateY(0); }</p>
+<p class="p1">  .line-item .item-name { flex-shrink: 0; padding-right: 0.5rem; font-size: 0.78rem; }</p>
+<p class="p1">  .line-item .dots { flex: 1; border-bottom: 1px dotted rgba(0,0,0,0.2); margin: 0 0.3rem; min-width: 15px; position: relative; top: -3px; }</p>
+<p class="p1">  .line-item .price { font-weight: 700; white-space: nowrap; font-size: 0.82rem; min-width: 70px; text-align: right; }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* Click hint */</p>
+<p class="p1">  .line-item::after {</p>
+<p class="p1">    content: 'tap to reveal';</p>
+<p class="p1">    position: absolute;</p>
+<p class="p1">    right: 0; top: -16px;</p>
+<p class="p1">    font-size: 0.55rem;</p>
+<p class="p1">    color: var(--ink-light);</p>
+<p class="p1">    letter-spacing: 0.1em;</p>
+<p class="p1">    opacity: 0;</p>
+<p class="p1">    transition: opacity 0.3s;</p>
+<p class="p1">    pointer-events: none;</p>
+<p class="p1">  }</p>
+<p class="p1">  .line-item:hover::after { opacity: 0.6; }</p>
+<p class="p1">  .line-item.expanded::after { opacity: 0; }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ QUOTE POPOUT ============ */</p>
+<p class="p1">  .quote-box {</p>
+<p class="p1">    max-height: 0;</p>
+<p class="p1">    overflow: hidden;</p>
+<p class="p1">    transition: max-height 0.5s ease, padding 0.3s ease, opacity 0.4s ease;</p>
+<p class="p1">    opacity: 0;</p>
+<p class="p1">    font-family: 'Caveat', cursive;</p>
+<p class="p1">    font-size: 0.95rem;</p>
+<p class="p1">    color: var(--red);</p>
+<p class="p1">    line-height: 1.5;</p>
+<p class="p1">    padding: 0 0.5rem;</p>
+<p class="p1">    border-left: 2px solid transparent;</p>
+<p class="p1">    margin-bottom: 0;</p>
+<p class="p1">  }</p>
+<p class="p1">  .quote-box.open {</p>
+<p class="p1">    max-height: 200px;</p>
+<p class="p1">    opacity: 1;</p>
+<p class="p1">    padding: 0.6rem 0.8rem;</p>
+<p class="p1">    border-left-color: var(--red);</p>
+<p class="p1">    margin-bottom: 0.4rem;</p>
+<p class="p1">  }</p>
+<p class="p1">  .quote-source {</p>
+<p class="p1">    display: block;</p>
+<p class="p1">    font-family: 'Courier Prime', monospace;</p>
+<p class="p1">    font-size: 0.6rem;</p>
+<p class="p1">    color: var(--ink-light);</p>
+<p class="p1">    margin-top: 0.3rem;</p>
+<p class="p1">    letter-spacing: 0.05em;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ SECTION STYLES ============ */</p>
+<p class="p1">  .item-sub {</p>
+<p class="p1">    font-size: 0.68rem; color: var(--ink-light);</p>
+<p class="p1">    padding-left: 1.2rem; padding-bottom: 0.2rem;</p>
+<p class="p1">    opacity: 0; transform: translateY(4px);</p>
+<p class="p1">    transition: opacity 0.5s ease, transform 0.5s ease;</p>
+<p class="p1">  }</p>
+<p class="p1">  .item-sub.visible { opacity: 1; transform: translateY(0); }</p>
+<p class="p2"><br></p>
+<p class="p1">  .price-zero { color: var(--ink-light); font-style: italic; font-weight: 400; }</p>
+<p class="p1">  .price-heavy { font-size: 0.9rem; color: var(--red); font-weight: 700; }</p>
+<p class="p1">  .price-blank { color: var(--red); letter-spacing: 0.15em; }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* Classification */</p>
+<p class="p1">  .classification {</p>
+<p class="p1">    text-align: center; font-size: 1.1rem; font-weight: 700;</p>
+<p class="p1">    letter-spacing: 0.2em; color: var(--red);</p>
+<p class="p1">    margin: 1.2rem 0 0.5rem;</p>
+<p class="p1">    opacity: 0; transform: scale(0.95);</p>
+<p class="p1">    transition: opacity 1s ease, transform 1s ease;</p>
+<p class="p1">  }</p>
+<p class="p1">  .classification.visible { opacity: 1; transform: scale(1); }</p>
+<p class="p1">  .red-underline {</p>
+<p class="p1">    display: block; width: 0; height: 2px;</p>
+<p class="p1">    background: var(--red); margin: 0.3rem auto 0;</p>
+<p class="p1">    transition: width 1.5s ease 0.5s;</p>
+<p class="p1">  }</p>
+<p class="p1">  .classification.visible .red-underline { width: 80%; }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ FOOTER ============ */</p>
+<p class="p1">  .footer {</p>
+<p class="p1">    border-top: 1px dashed var(--ink-light);</p>
+<p class="p1">    margin-top: 1.5rem; padding-top: 1rem; text-align: center;</p>
+<p class="p1">    opacity: 0; transition: opacity 0.8s ease;</p>
+<p class="p1">  }</p>
+<p class="p1">  .footer.visible { opacity: 1; }</p>
+<p class="p1">  .footer .balance { font-size: 1rem; font-weight: 700; letter-spacing: 0.15em; margin-bottom: 0.8rem; }</p>
+<p class="p1">  .footer .thanks { font-size: 0.72rem; color: var(--ink-light); letter-spacing: 0.1em; line-height: 1.6; }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ PAY BUTTON ============ */</p>
+<p class="p1">  .pay-section {</p>
+<p class="p1">    margin-top: 1.8rem; text-align: center;</p>
+<p class="p1">    opacity: 0; transition: opacity 0.8s ease;</p>
+<p class="p1">  }</p>
+<p class="p1">  .pay-section.visible { opacity: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1">  .pay-btn {</p>
+<p class="p1">    font-family: 'Courier Prime', monospace;</p>
+<p class="p1">    font-size: 0.8rem; font-weight: 700;</p>
+<p class="p1">    letter-spacing: 0.2em; text-transform: uppercase;</p>
+<p class="p1">    background: var(--ink);</p>
+<p class="p1">    color: var(--paper);</p>
+<p class="p1">    border: none; padding: 0.9rem 2.5rem;</p>
+<p class="p1">    cursor: pointer;</p>
+<p class="p1">    transition: all 0.3s ease;</p>
+<p class="p1">    position: relative;</p>
+<p class="p1">    overflow: hidden;</p>
+<p class="p1">  }</p>
+<p class="p1">  .pay-btn:hover { background: var(--red); }</p>
+<p class="p1">  .pay-btn:active { transform: scale(0.97); }</p>
+<p class="p2"><br></p>
+<p class="p1">  .pay-btn.failing {</p>
+<p class="p1">    animation: glitch 0.1s linear infinite;</p>
+<p class="p1">  }</p>
+<p class="p1">  .pay-btn.failed {</p>
+<p class="p1">    background: transparent;</p>
+<p class="p1">    border: 1px dashed var(--red);</p>
+<p class="p1">    color: var(--red);</p>
+<p class="p1">    cursor: default;</p>
+<p class="p1">    animation: none;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  @keyframes glitch {</p>
+<p class="p1">    0% { transform: translate(0); }</p>
+<p class="p1">    20% { transform: translate(-2px, 1px); }</p>
+<p class="p1">    40% { transform: translate(2px, -1px); }</p>
+<p class="p1">    60% { transform: translate(-1px, -2px); }</p>
+<p class="p1">    80% { transform: translate(1px, 2px); }</p>
+<p class="p1">    100% { transform: translate(0); }</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  .pay-error {</p>
+<p class="p1">    font-family: 'Caveat', cursive;</p>
+<p class="p1">    color: var(--red);</p>
+<p class="p1">    font-size: 1rem;</p>
+<p class="p1">    margin-top: 1rem;</p>
+<p class="p1">    opacity: 0;</p>
+<p class="p1">    transition: opacity 1s ease;</p>
+<p class="p1">    line-height: 1.6;</p>
+<p class="p1">  }</p>
+<p class="p1">  .pay-error.visible { opacity: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ HANDWRITTEN ============ */</p>
+<p class="p1">  .handwritten {</p>
+<p class="p1">    font-family: 'Caveat', cursive;</p>
+<p class="p1">    color: var(--red); font-size: 1.6rem;</p>
+<p class="p1">    text-align: center; margin-top: 2rem; padding-bottom: 1rem;</p>
+<p class="p1">    opacity: 0; transition: opacity 2s ease;</p>
+<p class="p1">    position: relative; z-index: 2;</p>
+<p class="p1">  }</p>
+<p class="p1">  .handwritten.visible { opacity: 1; }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ ELAPSED TIMER ============ */</p>
+<p class="p1">  .elapsed-timer {</p>
+<p class="p1">    position: fixed;</p>
+<p class="p1">    bottom: 1.2rem; left: 50%;</p>
+<p class="p1">    transform: translateX(-50%);</p>
+<p class="p1">    font-family: 'Courier Prime', monospace;</p>
+<p class="p1">    font-size: 0.6rem;</p>
+<p class="p1">    color: #444;</p>
+<p class="p1">    letter-spacing: 0.15em;</p>
+<p class="p1">    z-index: 900;</p>
+<p class="p1">    text-align: center;</p>
+<p class="p1">    opacity: 0;</p>
+<p class="p1">    transition: opacity 1s ease;</p>
+<p class="p1">  }</p>
+<p class="p1">  .elapsed-timer.visible { opacity: 1; }</p>
+<p class="p1">  .elapsed-timer .timer-val {</p>
+<p class="p1">    font-size: 0.85rem;</p>
+<p class="p1">    color: #666;</p>
+<p class="p1">    display: block;</p>
+<p class="p1">    margin-top: 0.2rem;</p>
+<p class="p1">    font-variant-numeric: tabular-nums;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ BURN EDGE ============ */</p>
+<p class="p1">  .burn-edge {</p>
+<p class="p1">    position: absolute;</p>
+<p class="p1">    bottom: -2px; left: 0; right: 0; height: 80px;</p>
+<p class="p1">    background: linear-gradient(to bottom, transparent 0%, rgba(42,26,10,0.1) 30%, rgba(42,26,10,0.4) 60%, rgba(20,10,2,0.85) 80%, #0a0a0a 100%);</p>
+<p class="p1">    pointer-events: none; z-index: 5;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  /* ============ RESPONSIVE ============ */</p>
+<p class="p1">  @media (max-width: 500px) {</p>
+<p class="p1">    .receipt { padding: 1.5rem 1.2rem 2rem; font-size: 0.72rem; }</p>
+<p class="p1">    .header .store-name { font-size: 1.1rem; }</p>
+<p class="p1">    .handwritten { font-size: 1.3rem; }</p>
+<p class="p1">    .line-item .item-name { font-size: 0.7rem; }</p>
+<p class="p1">    .line-item .price { font-size: 0.74rem; min-width: 55px; }</p>
+<p class="p1">    .running-total-bar { padding: 0 1rem; }</p>
+<p class="p1">    .quote-box { font-size: 0.85rem; }</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  @media print {</p>
+<p class="p1">    body { background: white; }</p>
+<p class="p1">    .intro-overlay, .running-total-bar, .elapsed-timer { display: none; }</p>
+<p class="p1">    .receipt { box-shadow: none; }</p>
+<p class="p1">    .line-item, .item-sub, .classification, .handwritten, .footer, .pay-section { opacity: 1 !important; transform: none !important; }</p>
+<p class="p1">  }</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== INTRO ========== --&gt;</p>
+<p class="p1">&lt;div class="intro-overlay" id="intro"&gt;</p>
+<p class="p1">  &lt;div class="intro-text"&gt;</p>
+<p class="p1">    Every transaction leaves a record.&lt;br&gt;</p>
+<p class="p1">    Not every cost appears on the bill.</p>
+<p class="p1">  &lt;/div&gt;</p>
+<p class="p1">  &lt;div class="intro-cta" id="enterBtn"&gt;Enter&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== RUNNING TOTAL ========== --&gt;</p>
+<p class="p1">&lt;div class="running-total-bar" id="totalBar"&gt;</p>
+<p class="p1">  &lt;span class="label"&gt;Running Total&lt;/span&gt;</p>
+<p class="p1">  &lt;span class="total" id="totalValue"&gt;$0.00&lt;/span&gt;</p>
+<p class="p1">  &lt;span class="total-label-shift" id="totalShiftLabel"&gt;WHAT IS THE REAL COST?&lt;/span&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== ELAPSED TIMER ========== --&gt;</p>
+<p class="p1">&lt;div class="elapsed-timer" id="elapsedTimer"&gt;</p>
+<p class="p1">  TIME SPENT LOOKING</p>
+<p class="p1">  &lt;span class="timer-val" id="timerVal"&gt;0:00&lt;/span&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;!-- ========== RECEIPT ========== --&gt;</p>
+<p class="p1">&lt;div class="receipt-wrapper"&gt;</p>
+<p class="p1">  &lt;div class="receipt" id="receipt"&gt;</p>
+<p class="p1">    &lt;div class="stain stain-1"&gt;&lt;/div&gt;</p>
+<p class="p1">    &lt;div class="stain stain-2"&gt;&lt;/div&gt;</p>
+<p class="p1">    &lt;div class="watermark"&gt;UNPAID&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;!-- HEADER --&gt;</p>
+<p class="p1">    &lt;div class="header"&gt;</p>
+<p class="p1">      &lt;div class="store-name"&gt;CANADA&lt;/div&gt;</p>
+<p class="p1">      &lt;div class="sub"&gt;CUSTOMER COPY&lt;/div&gt;</p>
+<p class="p1">      &lt;div class="sub"&gt;TRANSACTION SUMMARY&lt;/div&gt;</p>
+<p class="p1">      &lt;div class="sub"&gt;Date: Ongoing&lt;/div&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;!-- SECTION 1: GROCERIES --&gt;</p>
+<p class="p1">    &lt;div class="section-label" data-reveal&gt;— NORTHERN GROCERIES —&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="28.49" data-quote="In Nunavut, a jug of milk can cost what a family in Toronto pays for an entire cart of groceries." data-source="Northern Food Allowance context"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Milk 4L&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price"&gt;$28.49&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box" id="q1"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="16.79" data-quote="Nutrition North was meant to lower costs. For many families, it changed nothing." data-source="Nutrition North Canada audits"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Bread (white, 1 loaf)&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price"&gt;$16.79&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box" id="q2"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="26.99" data-quote="Food insecurity in Nunavut is eight times the national average." data-source="PROOF, University of Toronto"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Cheese 500g&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price"&gt;$26.99&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box" id="q3"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="19.49" data-quote="Children are going to school hungry. That is not an accident. That is a policy outcome." data-source="All Our Relations, Tanya Talaga"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Ground beef 1lb&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price"&gt;$19.49&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box" id="q4"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="72.19" data-quote="A mother in Attawapiskat reported diluting formula with water to make it last." data-source="All Our Relations, Tanya Talaga"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Infant formula&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price"&gt;$72.19&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box" id="q5"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="104.99" data-quote="Over 100 First Nations communities were under long-term boil water advisories. Clean water is not a luxury." data-source="All Our Relations, Tanya Talaga"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Bottled water 24pk&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price"&gt;$104.99&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box" id="q6"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="18.29" data-quote="When an apple costs three dollars, fruit becomes a privilege, not a food group." data-source="Northern Food Allowance context"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Apples (bag of 6)&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price"&gt;$18.29&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box" id="q7"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="divider" data-reveal&gt;· · · · · · · · · · · · · · · · · · · ·&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;!-- SECTION 2: SERVICES --&gt;</p>
+<p class="p1">    &lt;div class="section-label" data-reveal data-shift="true"&gt;— SERVICES RENDERED —&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="0" data-quote="Some communities have been under boil water advisories for over twenty years. An entire generation has grown up without clean tap water." data-source="All Our Relations, Tanya Talaga"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Boil water advisory (yr)&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price price-zero"&gt;$0.00&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="0" data-quote="There is no psychiatric facility in all of Nunavut. The nearest help is a plane ride away, if the weather allows it." data-source="All Our Relations, Tanya Talaga"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Mental health counsellor&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price price-zero"&gt;$0.00&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p1">    &lt;div class="item-sub" data-reveal&gt;(nearest: 600 km away)&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="0" data-quote="On-reserve schools receive roughly 30 percent less funding per student. The gap is not accidental." data-source="Parliamentary Budget Officer, 2016"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;School funding/child (on-reserve)&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price"&gt;$6,900&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="0" data-quote="Every dollar withheld from a child's education is a decision made in an office far from that child's classroom." data-source="All Our Relations, Tanya Talaga"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;School funding/child (off-reserve)&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price"&gt;$12,300&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="0" data-quote="In the weeks before a cluster of youth suicides in Attawapiskat, calls for help went unanswered. The crisis line was overwhelmed." data-source="All Our Relations, Tanya Talaga"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Youth crisis hotline&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price price-zero"&gt;47 min hold&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="line-item" data-reveal data-cost="0" data-quote="Water is life. Without clean water, everything else is a secondary conversation." data-source="All Our Relations, Tanya Talaga"&gt;</p>
+<p class="p1">      &lt;span class="item-name"&gt;Clean drinking water&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price price-zero"&gt;PENDING&lt;/span&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p1">    &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="divider" data-reveal&gt;· · · · · · · · · · · · · · · · · · · ·&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;!-- SECTION 3: FINAL CHARGES --&gt;</p>
+<p class="p1">    &lt;div class="section-label" data-reveal&gt;— FINAL CHARGES —&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="section-crisis"&gt;</p>
+<p class="p1">      &lt;div class="line-item" data-reveal data-cost="0" data-quote="These women and girls are not statistics. They are daughters, mothers, sisters, aunties. They are loved and they are missed." data-source="MMIWG Final Report, 2019"&gt;</p>
+<p class="p1">        &lt;span class="item-name"&gt;Missing &amp; murdered women, girls&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price price-heavy"&gt;1,181+&lt;/span&gt;</p>
+<p class="p1">      &lt;/div&gt;</p>
+<p class="p1">      &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">      &lt;div class="line-item" data-reveal data-cost="0" data-quote="The 231 Calls for Justice are not suggestions. They are legal imperatives. They call on all levels of government and all Canadians to act." data-source="MMIWG Final Report, 2019"&gt;</p>
+<p class="p1">        &lt;span class="item-name"&gt;Calls for Justice (issued)&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price price-heavy"&gt;231&lt;/span&gt;</p>
+<p class="p1">      &lt;/div&gt;</p>
+<p class="p1">      &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">      &lt;div class="line-item" data-reveal data-cost="0" data-quote="Years after the inquiry concluded, the majority of the 231 Calls for Justice remain unimplemented. The report sits. The violence continues." data-source="MMIWG Progress Assessment"&gt;</p>
+<p class="p1">        &lt;span class="item-name"&gt;Calls for Justice (acted on)&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price price-blank"&gt;_ _ . _ _&lt;/span&gt;</p>
+<p class="p1">      &lt;/div&gt;</p>
+<p class="p1">      &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">      &lt;div class="line-item" data-reveal data-cost="0" data-quote="Indigenous children represent over half of all children in foster care in Canada, despite making up less than 8 percent of the child population." data-source="Statistics Canada / MMIWG context"&gt;</p>
+<p class="p1">        &lt;span class="item-name"&gt;Indigenous children in care&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price price-heavy"&gt;52.2%&lt;/span&gt;</p>
+<p class="p1">      &lt;/div&gt;</p>
+<p class="p1">      &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">      &lt;div class="line-item" data-reveal data-cost="0" data-quote="The youth suicide rate among Inuit is among the highest in the world. These are not distant numbers. These are children." data-source="All Our Relations, Tanya Talaga"&gt;</p>
+<p class="p1">        &lt;span class="item-name"&gt;Youth suicide rate vs. national&lt;/span&gt;&lt;span class="dots"&gt;&lt;/span&gt;&lt;span class="price price-heavy"&gt;5 - 6×&lt;/span&gt;</p>
+<p class="p1">      &lt;/div&gt;</p>
+<p class="p1">      &lt;div class="quote-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">      &lt;div class="classification" data-reveal&gt;</p>
+<p class="p1">        INQUIRY CLASSIFICATION: GENOCIDE</p>
+<p class="p1">        &lt;span class="red-underline"&gt;&lt;/span&gt;</p>
+<p class="p1">      &lt;/div&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;!-- FOOTER --&gt;</p>
+<p class="p1">    &lt;div class="footer" data-reveal&gt;</p>
+<p class="p1">      &lt;div class="balance"&gt;BALANCE DUE: UNPAID&lt;/div&gt;</p>
+<p class="p1">      &lt;div class="thanks"&gt;THANK YOU FOR YOUR&lt;br&gt;PATIENCE.&lt;/div&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;!-- PAY BUTTON --&gt;</p>
+<p class="p1">    &lt;div class="pay-section" data-reveal&gt;</p>
+<p class="p1">      &lt;button class="pay-btn" id="payBtn"&gt;SETTLE BALANCE&lt;/button&gt;</p>
+<p class="p1">      &lt;div class="pay-error" id="payError"&gt;&lt;/div&gt;</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;!-- HANDWRITTEN --&gt;</p>
+<p class="p1">    &lt;div class="handwritten" data-reveal id="finalLine"&gt;</p>
+<p class="p1">      How long do we wait?</p>
+<p class="p1">    &lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">    &lt;div class="burn-edge"&gt;&lt;/div&gt;</p>
+<p class="p1">  &lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">  // ============ STATE ============</p>
+<p class="p1">  let started = false;</p>
+<p class="p1">  let runningTotal = 0;</p>
+<p class="p1">  let hasShifted = false;</p>
+<p class="p1">  let startTime = null;</p>
+<p class="p1">  let timerInterval = null;</p>
+<p class="p1">  let payClickCount = 0;</p>
+<p class="p2"><br></p>
+<p class="p1">  const intro = document.getElementById('intro');</p>
+<p class="p1">  const enterBtn = document.getElementById('enterBtn');</p>
+<p class="p1">  const totalBar = document.getElementById('totalBar');</p>
+<p class="p1">  const totalValue = document.getElementById('totalValue');</p>
+<p class="p1">  const totalShiftLabel = document.getElementById('totalShiftLabel');</p>
+<p class="p1">  const elapsedTimer = document.getElementById('elapsedTimer');</p>
+<p class="p1">  const timerVal = document.getElementById('timerVal');</p>
+<p class="p1">  const payBtn = document.getElementById('payBtn');</p>
+<p class="p1">  const payError = document.getElementById('payError');</p>
+<p class="p2"><br></p>
+<p class="p1">  // ============ ENTER ============</p>
+<p class="p1">  enterBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1">    intro.classList.add('hidden');</p>
+<p class="p1">    setTimeout(() =&gt; {</p>
+<p class="p1">      started = true;</p>
+<p class="p1">      totalBar.classList.add('visible');</p>
+<p class="p1">      elapsedTimer.classList.add('visible');</p>
+<p class="p1">      startTime = Date.now();</p>
+<p class="p1">      timerInterval = setInterval(updateTimer, 1000);</p>
+<p class="p1">      initReveal();</p>
+<p class="p1">      initClickQuotes();</p>
+<p class="p1">    }, 800);</p>
+<p class="p1">  });</p>
+<p class="p2"><br></p>
+<p class="p1">  // ============ TIMER ============</p>
+<p class="p1">  function updateTimer() {</p>
+<p class="p1">    const elapsed = Math.floor((Date.now() - startTime) / 1000);</p>
+<p class="p1">    const m = Math.floor(elapsed / 60);</p>
+<p class="p1">    const s = elapsed % 60;</p>
+<p class="p1">    timerVal.textContent = `${m}:${s.toString().padStart(2, '0')}`;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  // ============ SCROLL REVEAL + RUNNING TOTAL ============</p>
+<p class="p1">  function initReveal() {</p>
+<p class="p1">    const els = document.querySelectorAll('[data-reveal]');</p>
+<p class="p2"><br></p>
+<p class="p1">    const observer = new IntersectionObserver((entries) =&gt; {</p>
+<p class="p1">      entries.forEach(entry =&gt; {</p>
+<p class="p1">        if (entry.isIntersecting) {</p>
+<p class="p1">          entry.target.classList.add('visible');</p>
+<p class="p2"><br></p>
+<p class="p1">          // Add cost to running total</p>
+<p class="p1">          const cost = parseFloat(entry.target.dataset.cost);</p>
+<p class="p1">          if (!isNaN(cost) &amp;&amp; cost &gt; 0) {</p>
+<p class="p1">            animateTotal(cost);</p>
+<p class="p1">          }</p>
+<p class="p2"><br></p>
+<p class="p1">          // Check if we've shifted to section 2</p>
+<p class="p1">          if (entry.target.dataset.shift === 'true' &amp;&amp; !hasShifted) {</p>
+<p class="p1">            hasShifted = true;</p>
+<p class="p1">            totalValue.classList.add('shifted');</p>
+<p class="p1">            totalShiftLabel.classList.add('visible');</p>
+<p class="p1">          }</p>
+<p class="p2"><br></p>
+<p class="p1">          observer.unobserve(entry.target);</p>
+<p class="p1">        }</p>
+<p class="p1">      });</p>
+<p class="p1">    }, { threshold: 0.15, rootMargin: '0px 0px -30px 0px' });</p>
+<p class="p2"><br></p>
+<p class="p1">    els.forEach((el, i) =&gt; {</p>
+<p class="p1">      el.style.transitionDelay = `${i * 0.06}s`;</p>
+<p class="p1">      observer.observe(el);</p>
+<p class="p1">    });</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  // ============ ANIMATE TOTAL ============</p>
+<p class="p1">  function animateTotal(addAmount) {</p>
+<p class="p1">    const target = runningTotal + addAmount;</p>
+<p class="p1">    const start = runningTotal;</p>
+<p class="p1">    const duration = 600;</p>
+<p class="p1">    const startT = performance.now();</p>
+<p class="p2"><br></p>
+<p class="p1">    function tick(now) {</p>
+<p class="p1">      const progress = Math.min((now - startT) / duration, 1);</p>
+<p class="p1">      const eased = 1 - Math.pow(1 - progress, 3);</p>
+<p class="p1">      const current = start + (target - start) * eased;</p>
+<p class="p1">      totalValue.textContent = '$' + current.toFixed(2);</p>
+<p class="p1">      if (progress &lt; 1) requestAnimationFrame(tick);</p>
+<p class="p1">    }</p>
+<p class="p2"><br></p>
+<p class="p1">    requestAnimationFrame(tick);</p>
+<p class="p1">    runningTotal = target;</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  // ============ CLICK-TO-REVEAL QUOTES ============</p>
+<p class="p1">  function initClickQuotes() {</p>
+<p class="p1">    const items = document.querySelectorAll('.line-item[data-quote]');</p>
+<p class="p2"><br></p>
+<p class="p1">    items.forEach(item =&gt; {</p>
+<p class="p1">      const quoteBox = item.nextElementSibling;</p>
+<p class="p1">      if (!quoteBox || !quoteBox.classList.contains('quote-box')) return;</p>
+<p class="p2"><br></p>
+<p class="p1">      item.addEventListener('click', () =&gt; {</p>
+<p class="p1">        // Toggle</p>
+<p class="p1">        if (quoteBox.classList.contains('open')) {</p>
+<p class="p1">          quoteBox.classList.remove('open');</p>
+<p class="p1">          item.classList.remove('expanded');</p>
+<p class="p1">          return;</p>
+<p class="p1">        }</p>
+<p class="p2"><br></p>
+<p class="p1">        // Close all others first</p>
+<p class="p1">        document.querySelectorAll('.quote-box.open').forEach(q =&gt; q.classList.remove('open'));</p>
+<p class="p1">        document.querySelectorAll('.line-item.expanded').forEach(li =&gt; li.classList.remove('expanded'));</p>
+<p class="p2"><br></p>
+<p class="p1">        // Open this one</p>
+<p class="p1">        const quote = item.dataset.quote;</p>
+<p class="p1">        const source = item.dataset.source;</p>
+<p class="p1">        quoteBox.innerHTML = `"${quote}" &lt;span class="quote-source"&gt;— ${source}&lt;/span&gt;`;</p>
+<p class="p1">        quoteBox.classList.add('open');</p>
+<p class="p1">        item.classList.add('expanded');</p>
+<p class="p1">      });</p>
+<p class="p1">    });</p>
+<p class="p1">  }</p>
+<p class="p2"><br></p>
+<p class="p1">  // ============ PAY BUTTON ============</p>
+<p class="p1">  const payMessages = [</p>
+<p class="p1">    "TRANSACTION DECLINED.",</p>
+<p class="p1">    "ERROR: DEBT PREDATES CONFEDERATION.",</p>
+<p class="p1">    "THIS BALANCE CANNOT BE SETTLED WITH MONEY.",</p>
+<p class="p1">    "PAYMENT METHOD: ACCOUNTABILITY. NOT FOUND.",</p>
+<p class="p1">    "RECEIPT CANNOT BE DISCARDED."</p>
+<p class="p1">  ];</p>
+<p class="p2"><br></p>
+<p class="p1">  payBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1">    if (payBtn.classList.contains('failed')) return;</p>
+<p class="p2"><br></p>
+<p class="p1">    payBtn.classList.add('failing');</p>
+<p class="p2"><br></p>
+<p class="p1">    setTimeout(() =&gt; {</p>
+<p class="p1">      payBtn.classList.remove('failing');</p>
+<p class="p2"><br></p>
+<p class="p1">      if (payClickCount &lt; payMessages.length) {</p>
+<p class="p1">        payError.textContent = payMessages[payClickCount];</p>
+<p class="p1">        payError.classList.add('visible');</p>
+<p class="p1">        payClickCount++;</p>
+<p class="p1">      }</p>
+<p class="p2"><br></p>
+<p class="p1">      if (payClickCount &gt;= payMessages.length) {</p>
+<p class="p1">        payBtn.textContent = 'BALANCE: UNPAID';</p>
+<p class="p1">        payBtn.classList.add('failed');</p>
+<p class="p1">      }</p>
+<p class="p1">    }, 800);</p>
+<p class="p1">  });</p>
+<p class="p2"><br></p>
+<p class="p1">  // ============ SCROLL FALLBACK ============</p>
+<p class="p1">  window.addEventListener('scroll', () =&gt; {</p>
+<p class="p1">    if (!intro.classList.contains('hidden')) {</p>
+<p class="p1">      intro.classList.add('hidden');</p>
+<p class="p1">      setTimeout(() =&gt; {</p>
+<p class="p1">        started = true;</p>
+<p class="p1">        totalBar.classList.add('visible');</p>
+<p class="p1">        elapsedTimer.classList.add('visible');</p>
+<p class="p1">        startTime = Date.now();</p>
+<p class="p1">        timerInterval = setInterval(updateTimer, 1000);</p>
+<p class="p1">        initReveal();</p>
+<p class="p1">        initClickQuotes();</p>
+<p class="p1">      }, 400);</p>
+<p class="p1">    }</p>
+<p class="p1">  });</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
